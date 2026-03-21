@@ -23,7 +23,11 @@
             --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
         body {
             font-family: 'Inter', sans-serif;
@@ -64,7 +68,7 @@
             gap: 6px;
         }
 
-        .logo i { color: var(--primary); font-size: 1.3rem; }
+        .logo i { color: var(--primary); }
         .logo span.dot { color: var(--secondary); }
 
         .nav-links { display: flex; align-items: center; }
@@ -86,7 +90,7 @@
             gap: 1.2rem;
         }
 
-        .nav-socials a { color: var(--primary); font-size: 1.2rem; margin: 0; }
+        .nav-socials a { margin-left: 0; color: var(--primary); font-size: 1.2rem; }
 
         .hero {
             min-height: 85vh;
@@ -121,19 +125,23 @@
         .btn-primary { background: var(--primary); color: white; }
         .btn-secondary { border: 1px solid #334155; color: white; }
 
+        .hero-stats { margin-top: 4rem; display: flex; gap: 3rem; color: #64748b; flex-wrap: wrap; }
+        .hero-stats span { display: flex; align-items: center; gap: 10px; }
+        .hero-stats span i { color: var(--primary); }
+
         section { padding: 80px 5%; max-width: 1400px; margin: 0 auto; }
         .section-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 3rem; position: relative; width: fit-content; }
         .section-title::after { content: ''; display: block; width: 100%; height: 6px; background: var(--primary); margin-top: 5px; border-radius: 10px; }
 
         .about-card {
             background: white;
-            padding: 3rem;
+            padding: 3.5rem;
             border-radius: 24px;
             box-shadow: var(--card-shadow);
             display: grid;
             grid-template-columns: 220px 1fr;
-            gap: 3rem;
-            align-items: center;
+            gap: 4rem;
+            align-items: start;
         }
 
         .profile-img {
@@ -144,61 +152,38 @@
             object-fit: cover;
         }
 
-        .about-content p.desc { font-size: 1.15rem; color: var(--text-muted); margin-bottom: 2rem; }
+        .about-content p.desc { font-size: 1.15rem; color: var(--text-muted); margin-bottom: 2.5rem; }
+        .about-info { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+        .info-box { flex: 1; min-width: 250px; background: #ffffff; padding: 1.5rem; border-radius: 15px; border: 1px solid #e2e8f0; border-left: 5px solid var(--primary); }
+        .info-box h4 { color: var(--primary); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 10px; }
 
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .skill-card {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 12px;
-            border: 1px solid #e2e8f0;
-            transition: 0.3s;
-        }
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+        .skill-card { background: white; padding: 2rem; border-radius: 12px; border: 1px solid #e2e8f0; transition: 0.3s; }
         .skill-card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: var(--card-shadow); }
 
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-        }
-
-        .project-card {
-            background: white;
-            border-radius: 20px;
-            padding: 2rem;
-            box-shadow: var(--card-shadow);
-            border: 1px solid #f1f5f9;
-            transition: 0.3s;
-        }
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2.5rem; }
+        .project-card { background: white; border-radius: 20px; box-shadow: var(--card-shadow); border: 1px solid #f1f5f9; padding: 2.5rem; transition: 0.3s; }
         .project-card:hover { transform: translateY(-8px); border-color: var(--primary); }
-        .project-link { color: var(--primary); text-decoration: none; font-weight: 700; display: inline-block; margin-top: 1rem; }
+        .project-link { color: var(--primary); text-decoration: none; font-weight: 700; }
+
+        .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .cert-card { background: white; padding: 2rem; border-radius: 20px; border: 1px solid #f1f5f9; display: flex; flex-direction: column; gap: 1rem; transition: 0.3s; box-shadow: var(--card-shadow); }
+        .cert-card:hover { transform: translateY(-8px); border-color: var(--primary); }
+        .cert-icon { font-size: 2rem; color: var(--primary); }
 
         .contact-methods { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; }
-        .contact-box {
-            background: white;
-            padding: 1rem 2rem;
-            border-radius: 12px;
-            box-shadow: var(--card-shadow);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            color: inherit;
-            font-weight: 600;
-            transition: 0.3s;
-        }
-        .contact-box:hover { transform: translateY(-3px); color: var(--primary); }
+        .contact-box { background: white; padding: 1.2rem 2.5rem; border-radius: 12px; box-shadow: var(--card-shadow); display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; font-weight: 600; transition: 0.3s; }
+        .contact-box:hover { transform: translateY(-5px); color: var(--primary); }
 
-        footer { text-align: center; padding: 40px; background: var(--bg-dark); color: #64748b; }
+        footer { text-align: center; padding: 40px; background: var(--bg-dark); color: #64748b; margin-top: 40px; }
 
         @media (max-width: 992px) {
-            .about-card { grid-template-columns: 1fr; text-align: center; }
-            .profile-img { margin: 0 auto; }
+            .about-card { grid-template-columns: 1fr; text-align: center; padding: 2rem; }
+            .profile-img { margin: 0 auto 2rem; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 3rem; }
         }
     </style>
 </head>
@@ -212,6 +197,7 @@
                 <a href="#about">About</a>
                 <a href="#skills">Skills</a>
                 <a href="#projects">Projects</a>
+                <a href="#certifications">Certificates</a>
                 <a href="#contact">Contact</a>
                 <div class="nav-socials">
                     <a href="https://www.linkedin.com/in/mohamedaliabbasali/" target="_blank"><i class="fab fa-linkedin"></i></a>
@@ -224,11 +210,16 @@
     <section class="hero">
         <div class="hero-container">
             <div class="hero-tag">DATA ANALYST</div>
-            <h1>Hello, I'm <span>Mohamed Ali</span></h1>
+            <h1>Hello, I'm <span>Mohamed<br>Ali</span></h1>
             <p class="sub">Data Analyst • Business Intelligence • Business Analyst</p>
             <div class="hero-btns">
                 <a href="#contact" class="btn btn-primary">Get In Touch</a>
                 <a href="#projects" class="btn btn-secondary">View Projects</a>
+            </div>
+            <div class="hero-stats">
+                <span><i class="fa fa-database"></i> SQL & Python</span>
+                <span><i class="fa fa-chart-bar"></i> Power BI</span>
+                <span><i class="fa fa-briefcase"></i> BI & Analytics</span>
             </div>
         </div>
     </section>
@@ -239,18 +230,35 @@
             <img src="./images/Mohamed ALi.jpg" class="profile-img" alt="Mohamed Ali">
             <div class="about-content">
                 <p class="desc">Data Analyst with experience in SQL, Python, Excel, and Power BI. Skilled in generating insights to support business decisions through data storytelling and visualization.</p>
-                <p><strong>Education:</strong> Faculty of Computer and Data Science, Alexandria University</p>
+                <div class="about-info">
+                    <div class="info-box">
+                        <h4><i class="fa fa-graduation-cap"></i> Education</h4>
+                        <p>Faculty of Computer and Data Science, Alexandria University</p>
+                    </div>
+                    <div class="info-box">
+                        <h4><i class="fa fa-briefcase"></i> Work Experience</h4>
+                        <p>Data Analytics Intern – Egypt's Future Agency</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
     <section id="skills">
-        <h2 class="section-title">Technical Skills</h2>
+        <h2 class="section-title">Skills</h2>
         <div class="skills-grid">
             <div class="skill-card"><h4>SQL/PLSQL</h4><p>Joins, CTEs, Window Functions</p></div>
             <div class="skill-card"><h4>Python</h4><p>Pandas, NumPy, Matplotlib</p></div>
-            <div class="skill-card"><h4>Power BI</h4><p>DAX, Interactive Dashboards</p></div>
-            <div class="skill-card"><h4>Advanced Excel</h4><p>Pivot Tables, Power Pivot</p></div>
+            <div class="skill-card"><h4>Power BI</h4><p>DAX, Dashboards</p></div>
+            <div class="skill-card"><h4>Advanced Excel</h4><p>Pivot Tables, XLOOKUP</p></div>
+            <div class="skill-card"><h4>ETL</h4><p>Data Cleaning</p></div>
+            <div class="skill-card"><h4>Data Analysis</h4><p>KPI Tracking</p></div>
+            <div class="skill-card"><h4>Azure</h4><p>Azure Data Factory</p></div>
+            <div class="skill-card"><h4>Git & GitHub</h4><p>Version Control</p></div>
+            <div class="skill-card"><h4>Business Intelligence</h4><p>Data Visualization</p></div>
+            <div class="skill-card"><h4>NoSQL</h4><p>MongoDB</p></div>
+            <div class="skill-card"><h4>Data Warehouse</h4><p>Star & Snowflake Schema</p></div>
+            <div class="skill-card"><h4>Statistics</h4><p>Descriptive & Inferential</p></div>
         </div>
     </section>
 
@@ -259,20 +267,37 @@
         <div class="projects-grid">
             <div class="project-card">
                 <h3>Coffee Sales Analysis</h3>
-                <p>Excel dashboard analyzing 7.5K+ orders and revenue trends.</p>
+                <p>Excel dashboard analyzing 7.5K+ orders and revenue trends.</p><br>
                 <a href="https://github.com/MohamedAliABAS/Coffee-Sales-Analysis" target="_blank" class="project-link">View Project <i class="fa fa-external-link-alt"></i></a>
             </div>
             <div class="project-card">
                 <h3>Uber Bookings Analysis</h3>
-                <p>Analyzed 150K bookings with KPIs and operational insights.</p>
+                <p>Analyzed 150K bookings with KPIs and operational insights.</p><br>
                 <a href="https://github.com/MohamedAliABAS/Uber" target="_blank" class="project-link">View Project <i class="fa fa-external-link-alt"></i></a>
+            </div>
+            <div class="project-card">
+                <h3>Netflix Data Analysis</h3>
+                <p>Cleaned dataset and analyzed content engagement trends.</p><br>
+                <a href="https://github.com/MohamedAliABAS/Netflix-Analysis" target="_blank" class="project-link">View Project <i class="fa fa-external-link-alt"></i></a>
             </div>
         </div>
     </section>
 
-    <section id="contact">
-        <h2 class="section-title" style="margin: 0 auto 3rem;">Contact</h2>
+    <section id="certifications">
+        <h2 class="section-title">Certifications</h2>
+        <div class="cert-grid">
+            <div class="cert-card"><i class="fa fa-medal cert-icon"></i><h4>SQL & PL/SQL</h4><p>ITI - Alexandria</p></div>
+            <div class="cert-card"><i class="fa fa-medal cert-icon"></i><h4>Data Analyst</h4><p>Coursera Professional Certificate</p></div>
+            <div class="cert-card"><i class="fa fa-medal cert-icon"></i><h4>Data Engineering</h4><p>Databricks Fundamentals</p></div>
+            <div class="cert-card"><i class="fa fa-medal cert-icon"></i><h4>Power BI Specialist</h4><p>Udemy Training</p></div>
+            <div class="cert-card"><i class="fa fa-medal cert-icon"></i><h4>Data Analyst</h4><p>Udacity Nanodegree</p></div>
+        </div>
+    </section>
+
+    <section id="contact" style="text-align: center;">
+        <h2 class="section-title" style="margin: 0 auto 2rem;">Contact Me</h2>
         <div class="contact-methods">
+            <a href="tel:+201221035762" class="contact-box"><i class="fa fa-phone"></i> +201221035762</a>
             <a href="mailto:mohamedaliabass56@gmail.com" class="contact-box"><i class="fa fa-envelope"></i> Email</a>
             <a href="https://www.linkedin.com/in/mohamedaliabbasali/" target="_blank" class="contact-box"><i class="fab fa-linkedin"></i> LinkedIn</a>
         </div>
